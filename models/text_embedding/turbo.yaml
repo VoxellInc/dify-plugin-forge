@@ -1,0 +1,11 @@
+model: turbo
+label:
+  en_US: turbo (1024 dimensions)
+model_type: text-embedding
+model_properties:
+  context_size: 8192
+  max_chunks: 32
+pricing:
+  input: "0"
+  unit: "0.000001"
+  currency: USD

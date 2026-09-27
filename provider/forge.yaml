@@ -1,0 +1,45 @@
+provider: forge
+label:
+  en_US: Forge (Voxell)
+description:
+  en_US: Text embeddings from Forge, Voxell's OpenAI-compatible embedding API.
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#000000"
+help:
+  title:
+    en_US: Get your API key from dash.voxell.ai
+  url:
+    en_US: https://dash.voxell.ai
+supported_model_types:
+  - text-embedding
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Forge API key
+    - variable: endpoint_url
+      label:
+        en_US: API Base URL
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional, default https://api.voxell.ai/v1
+models:
+  text_embedding:
+    position: models/text_embedding/_position.yaml
+    predefined:
+      - models/text_embedding/*.yaml
+extra:
+  python:
+    provider_source: provider/forge.py
+    model_sources:
+      - models/text_embedding/text_embedding.py
