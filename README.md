@@ -30,15 +30,15 @@ queries are embedded as documents.
 
 1. Create an account at https://dash.voxell.ai (no card needed for `turbo`) and create an API key.
 2. In Dify, open **Settings > Model Provider**, find **Forge (Voxell)**, and click **Setup**.
-3. Paste the API key. Leave **API Base URL** empty to use `https://api.voxell.ai/v1`.
+3. Paste the API key.
 4. Select a Forge model as the embedding model of a knowledge base, or as the system default
    embedding model.
 
 ## Requirements and connections
 
 - A Forge API key.
-- Outbound HTTPS from the Dify plugin runtime to `api.voxell.ai` (or the API Base URL you set).
-- The plugin calls only `POST {API Base URL}/embeddings`.
+- Outbound HTTPS from the Dify plugin runtime to `api.voxell.ai`.
+- The plugin calls only `POST https://api.voxell.ai/v1/embeddings`.
 
 ## Privacy
 

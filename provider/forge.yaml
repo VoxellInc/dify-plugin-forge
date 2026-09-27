@@ -26,13 +26,6 @@ provider_credential_schema:
       required: true
       placeholder:
         en_US: Enter your Forge API key
-    - variable: endpoint_url
-      label:
-        en_US: API Base URL
-      type: text-input
-      required: false
-      placeholder:
-        en_US: Optional, default https://api.voxell.ai/v1
 models:
   text_embedding:
     position: models/text_embedding/_position.yaml

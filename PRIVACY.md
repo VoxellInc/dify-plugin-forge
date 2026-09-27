@@ -5,8 +5,7 @@ This plugin connects Dify to Forge, the embedding API operated by Voxell, Inc.
 ## What the plugin sends
 
 - The text you embed (knowledge base chunks and retrieval queries) and the selected model name are
-  sent to the Forge API at `https://api.voxell.ai/v1/embeddings`, or to the API Base URL you
-  configure.
+  sent to the Forge API at `https://api.voxell.ai/v1/embeddings`.
 - Your Forge API key is sent in the `Authorization` header of each request.
 - If Dify supplies a user identifier, it is sent as the `user` field of the request.
 
