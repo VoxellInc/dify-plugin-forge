@@ -8,7 +8,7 @@
 **Type:** model provider (text embedding)
 **Source:** https://github.com/VoxellInc/dify-plugin-forge
 
-Adds [Voxell Forge](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform, as a text-embedding model provider in Dify. Voxell's `Ingot-8B-R3` ranks #1 for English on the public MTEB leaderboard (English v2, `75.98` mean across 41 tasks; see the [model card](https://huggingface.co/JCorners/Ingot-8B-R3)).
+Adds [Voxell Forge](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform, as a text-embedding model provider in Dify. Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [engineering notes](https://voxell.ai/engineering/ingot_poured/)).
 
 ## Models
 
@@ -25,7 +25,7 @@ Forge embeds retrieval queries and indexed documents asymmetrically (`input_type
 
 ## Setup
 
-1. Create an account at [https://dash.voxell.ai](https://dash.voxell.ai) (no card needed for `turbo`) and create an API key.
+1. Create an account at [https://dash.voxell.ai](https://dash.voxell.ai) (no card needed for `turbo`) or self-provision autonomously via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and create an API key.
 2. In Dify, open **Settings > Model Provider**, find **Forge (Voxell)**, and click **Setup**.
 3. Paste the API key.
 4. Select `turbo` or `pro` as the embedding model of a knowledge base, or as the system default embedding model.
@@ -36,12 +36,18 @@ Forge embeds retrieval queries and indexed documents asymmetrically (`input_type
 - Outbound HTTPS from the Dify plugin runtime to `api.voxell.ai` (or your `Forge Local` single-GPU Sovereign VPC appliance).
 - The plugin calls `POST https://api.voxell.ai/v1/embeddings`.
 
-## Model Context Protocol (MCP) & Agent2Agent (A2A) Integration
+## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-Dify Agent apps and Chatflows can pair `dify-plugin-forge` knowledge bases with Voxell Forge's **Model Context Protocol (MCP)** HTTP endpoint (`https://api.voxell.ai/mcp/try` or `https://api.voxell.ai/mcp`) and **Agent2Agent (A2A)** verified retrieval endpoints:
+Dify Agent apps and Chatflows can pair `dify-plugin-forge` knowledge bases with Voxell Forge's **Model Context Protocol (MCP)** Streamable HTTP endpoint (`https://api.voxell.ai/mcp/try` or `https://api.voxell.ai/mcp`) and autonomous **ZeroClick** storefront:
 
-- **Model Context Protocol (MCP):** Register `https://api.voxell.ai/mcp` in Dify's MCP tool configuration for `0.8849 nDCG@10` two-stage `Max` neural reranking, cross-document contradiction X-Ray audits (`forge_xray_audit`), and `>85%` MCP token deflation via Context Firewall span pruning.
-- **Agent2Agent (A2A):** Use Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`) across multi-agent Dify Chatflow branches so contradictory policy documents fail closed prior to answer generation.
+```bash
+# OpenAI Codex CLI & Claude Code (keyless Streamable HTTP MCP)
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+```
+
+- **Agentic Commerce (`ZeroClick`):** Autonomous agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
+- **Pre-Synthesis Contradiction Holds:** Register `https://api.voxell.ai/mcp` in Dify's MCP tool configuration for `0.8849 nDCG@10` two-stage `Max` neural reranking, `>85%` [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) token deflation, and Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
 
@@ -55,21 +61,18 @@ Dify Agent apps and Chatflows can pair `dify-plugin-forge` knowledge bases with 
 | **Vertex AI Search** | Per-GiB index storage + per-1,000 query charges (standard + enterprise tiers) | Managed black-box ranking; no deterministic cross-doc conflict hold receipt | Managed extractive segments | GCP-locked managed service |
 | **Upstash Context7** | Public library docs lookup | Public open-source docs focus; no private `C_corpus` subspace conditioning | Full Markdown snippet injection | Hosted multi-tenant SaaS |
 
-## Developer Hubs, Audits & Benchmarks
+## Developer Hubs, Recipes & Companion Security MCP
 
+- **Voxell Forge Recipes & Atlas Public Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
-- **Voxell Atlas Verified Public Knowledge Spaces:** [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **Vector & RAG Engineering Optimization Guides:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/)
-- **Architecture & TCO Comparisons:** [https://voxell.ai/compare/](https://voxell.ai/compare/)
-- **Interactive Vector Storage & Rerank TCO Calculator:** [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Pricing & Forge Local Sovereign VPC (`< 14 GB` single GPU):** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
-- **Zero-Install Remote HTTP MCP (`forge_xray_audit` & `forge_bakeoff_compare`):** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`@voxell/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
-- **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
+- **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
+- **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/](https://voxell.ai/compare/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
+- **Companion Vulnerability & VEX MCP:** Connect Dify security agents to `https://app.vciy.com/api/v1/mcp` via [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
 
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md).
 
-## License
+## Citation & License
 
-MIT (c) Voxell, Inc.
+Cite via [`CITATION.cff`](CITATION.cff). MIT License. Copyright (c) 2026 Voxell, Inc.
