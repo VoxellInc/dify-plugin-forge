@@ -16,10 +16,11 @@ Adds [Voxell Forge](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-e
 
 | Model | Dimensions | Max input | Pricing |
 |-------|-----------|-----------|---------|
-| `turbo` | 1024 | 8,192 tokens | `$0/forever` (free tier, rate-limited, MRL `256..1024`) |
-| `pro` | 2560 | 8,192 tokens | `$0.25/1M` tokens (Matryoshka `256..2560`, `99.04% Recall@20` with `C_corpus` conditioning) |
+| `turbo` | 1024 | 8,192 tokens | `$0` free sandbox (rate-limited, MRL `256..1024`) |
+| `preon` | 384 | 8,192 tokens | `$0.04/1M` tokens (Smart Dictionary conditioning, `6.67x` smaller storage footprint than `2560d`) |
+| `pro` | 2560 | 8,192 tokens | `$0.12/1M` tokens (Matryoshka `256..2560`, `99.04% Recall@20` with `C_corpus` conditioning) |
 
-Current plans and Forge Local single-GPU Sovereign VPC pricing: [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
+Current plans, [2026-12-19 primary-source retrieval receipts (`87%` answer@1, `95%` answer@3, `98%` doc@10)](https://voxell.ai/retrieval/), [live browser MCP inspector](https://voxell.ai/mcp/#mcp-live-demo), and Forge Local single-GPU Sovereign VPC pricing: [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
 
 ## Query and document embeddings
 
@@ -48,14 +49,15 @@ codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
 claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 ```
 
-- **Agentic Commerce (`ZeroClick`):** Autonomous agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
+- **Live Browser MCP Proof & Demos:** [Zero-Install Browser MCP Inspector](https://voxell.ai/mcp/#mcp-live-demo) | [SEC EDGAR 10-K Live Proof](https://voxell.ai/mcp/?space=sec_edgar_filings&q=NVIDIA+Level+3+equity+derivative+warrant+fair+value+gains#mcp-live-demo) | [Live GPU Demos](https://voxell.ai/demos/)
+- **Agentic Commerce (`ZeroClick`):** Autonomous agents self-provision `Free` (`$0`), `$10` Credit Pack, or `Builder` (`$19/mo` annual, `$24/mo` monthly) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
 - **Pre-Synthesis Contradiction Holds:** Register `https://api.voxell.ai/mcp` in Dify's MCP tool configuration for `0.8849 nDCG@10` two-stage `Max` neural reranking, `>85%` [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) token deflation, and Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
 
 | Platform / Model | Vector Dimensions & Pricing | Neural Reranking & Contradiction Gate | MCP / A2A Token Deflation | Sovereign Customer VPC Option |
 | --- | --- | --- | --- | --- |
-| **Voxell Forge** | `Turbo 1024d $0/forever`; `Pro 2560d $0.25/1M` (server L2 MRL `256..2560`) | Built-in `Max` rerank (`0.8849 nDCG@10`, `75.93% Strict@1`) + Coherence conflict holds | `>85%` MCP token deflation via Context Firewall | `< 14 GB` single-GPU Sovereign VPC (`$9,995/yr` Dev / `$29,995/yr` Prod, zero egress) |
+| **Voxell Forge** | `Turbo 1024d $0`; `Preon 384d $0.04/1M`; `Pro 2560d $0.12/1M` (server L2 MRL `256..2560`) | Built-in `Max` rerank (`0.8849 nDCG@10`, `75.93% Strict@1`) + Coherence conflict holds | `>85%` MCP token deflation via Context Firewall | `< 14 GB` single-GPU Sovereign VPC (`$9,995/yr` Dev / `$29,995/yr` Prod, zero egress) |
 | **OpenAI `text-embedding-3-large`** | `3072d` at `$0.13/1M` tokens (`8,191` token window) | Embedding API only; requires external reranker and custom conflict logic | Raw chunk stuffing unless custom middleware added | Cloud SaaS API only |
 | **Google `gemini-embedding-001`** | `3072d` at `$0.15/1M` tokens (`2,048` token hard window; manual L2 norm required `< 3072d`) | Embedding API only; separate Vertex Ranking API billed per query | Raw chunk stuffing | Cloud SaaS API only |
 | **Cohere Embed / Rerank v3.5** | `1024d` at `$0.10/1M` tokens + Rerank v3.5 at `$2.00 / 1,000` searches | Two metered network hops; per-search rerank tax scales linearly with traffic | Full chunk payloads sent to reranker | Private deployment requires enterprise custom contract |
